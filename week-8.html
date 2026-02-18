@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Number to Words</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        input {
+            padding: 8px;
+            font-size: 16px;
+            width: 200px;
+        }
+
+        button {
+            padding: 8px 15px;
+            font-size: 16px;
+            margin-left: 5px;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+            color: darkgreen;
+        }
+
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Enter a Number (0 - 999)</h2>
+
+    <input type="text" id="numberInput" maxlength="3" placeholder="Enter number">
+    <button onclick="convertNumber()">Convert</button>
+
+    <div id="error" class="error"></div>
+    <div id="output" class="result"></div>
+
+    <script>
+        function convertNumber() {
+            let num = document.getElementById("numberInput").value;
+            let errorDiv = document.getElementById("error");
+            let outputDiv = document.getElementById("output");
+
+            errorDiv.innerHTML = "";
+            outputDiv.innerHTML = "";
+
+            // Validation: Only digits allowed
+            if (!/^\d+$/.test(num)) {
+                errorDiv.innerHTML = "Please enter digits only (0-9).";
+                return;
+            }
+
+            num = parseInt(num);
+
+            // Validation: Range check
+            if (num < 0 || num > 999) {
+                errorDiv.innerHTML = "Number must be between 0 and 999.";
+                return;
+            }
+
+            outputDiv.innerHTML = numberToWords(num);
+        }
+
+        function numberToWords(num) {
+
+            let ones = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven",
+                        "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen",
+                        "Fourteen", "Fifteen", "Sixteen", "Seventeen",
+                        "Eighteen", "Nineteen"];
+
+            let tens = ["", "", "Twenty", "Thirty", "Forty", "Fifty",
+                        "Sixty", "Seventy", "Eighty", "Ninety"];
+
+            if (num === 0) return "Zero";
+
+            let word = "";
+
+            if (num >= 100) {
+                word += ones[Math.floor(num / 100)] + " Hundred ";
+                num = num % 100;
+            }
+
+            if (num >= 20) {
+                word += tens[Math.floor(num / 10)] + " ";
+                num = num % 10;
+            }
+
+            if (num > 0) {
+                word += ones[num];
+            }
+
+            return word.trim();
+        }
+    </script>
+
+</body>
+</html>
